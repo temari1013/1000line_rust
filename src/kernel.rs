@@ -7,8 +7,8 @@ use core::panic::PanicInfo;
 use core::ptr;
 
 unsafe extern "C" {
-    static  mut  __bss: u32;
-    static  mut  __bss_end: u32;
+    static  mut  __bss: u8;
+    static  mut  __bss_end: u8;
     static __stack_top: u32;
 }
 
@@ -16,8 +16,10 @@ unsafe extern "C" {
 fn kernel_main() {
     let bss_start = &raw mut __bss;
     let bss_end = &raw mut __bss_end ; 
+    // SAFETY: 
+    // the linker defines a writable BSS region
     unsafe {
-          ptr::write_bytes( bss_end, 0, bss_end as usize - bss_start as usize );
+          ptr::write_bytes(bss_start, 0, bss_end as usize - bss_start as usize);
     }
     loop{}
 }
