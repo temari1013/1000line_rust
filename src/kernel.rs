@@ -16,7 +16,7 @@ unsafe extern "C" {
     static __stack_top: u32;
 }
 
-#![no_builtins]
+
 pub fn memset(mem: *mut u8 , val: u8, size: usize){
     for i in  0.. size {
         unsafe {
