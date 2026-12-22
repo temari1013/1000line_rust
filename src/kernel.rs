@@ -6,10 +6,23 @@ use core::arch::naked_asm;
 use core::panic::PanicInfo;
 use core::ptr;
 
+#[used]
+#[unsafe(link_section = ".rodata.probe")]
+static PROBE: [u8; 4] = *b"test";
+
 unsafe extern "C" {
     static  mut  __bss: u8;
     static  mut  __bss_end: u8;
     static __stack_top: u32;
+}
+
+#![no_builtins]
+pub fn memset(mem: *mut u8 , val: u8, size: usize){
+    for i in  0.. size {
+        unsafe {
+            *mem.add(i) = val;
+        }
+    }
 }
 
 #[unsafe(no_mangle)]
@@ -19,8 +32,9 @@ fn kernel_main() {
     // SAFETY: 
     // the linker defines a writable BSS region
     unsafe {
-          ptr::write_bytes(bss_start, 0, bss_end as usize - bss_start as usize);
+          memset(bss_start, 0, bss_end as usize - bss_start as usize);
     }
+    core::hint::black_box(b"test");
     loop{}
 }
 

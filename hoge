@@ -1,0 +1,57 @@
+temari@MacBookM3-7 1000line_rust % cat kernel.map                                                   
+     VMA      LMA     Size Align Out     In      Symbol
+       0        0 80200000     1 . = 0x80200000
+80200000 80200000       2c     4 .eh_frame
+80200000 80200000       28     1         /Users/temari/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/riscv32i-unknown-none-elf/lib/libcompiler_builtins-8228f9ffdbce442e.rlib(compiler_builtins-8228f9ffdbce442e.compiler_builtins.ba593e9b82a9942a-cgu.252.rcgu.o):(.eh_frame+0x0)
+8020002c 8020002c       d8     4 .text
+8020002c 8020002c       14     4         /Users/temari/mydev/1000line_rust/target/riscv32i-unknown-none-elf/release/deps/line1000_rust-21a9583452654643.line1000_rust.66d1a30896c4d407-cgu.0.rcgu.o:(.text.boot)
+8020002c 8020002c        0     1                 $x
+8020002c 8020002c       14     1                 boot
+80200040 80200040       2c     4         /Users/temari/mydev/1000line_rust/target/riscv32i-unknown-none-elf/release/deps/line1000_rust-21a9583452654643.line1000_rust.66d1a30896c4d407-cgu.0.rcgu.o:(.text.kernel_main)
+80200040 80200040        0     1                 $x
+80200040 80200040       2c     1                 kernel_main
+8020006c 8020006c       98     4         /Users/temari/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/riscv32i-unknown-none-elf/lib/libcompiler_builtins-8228f9ffdbce442e.rlib(compiler_builtins-8228f9ffdbce442e.compiler_builtins.ba593e9b82a9942a-cgu.252.rcgu.o):(.text.memset)
+8020006c 8020006c        0     1                 .L0 
+8020006c 8020006c        0     1                 .L0 
+8020006c 8020006c        0     1                 $x
+8020006c 8020006c        0     1                 .L0 
+8020006c 8020006c       98     1                 memset
+80200070 80200070        0     1                 .L0 
+80200070 80200070        0     1                 .L0 
+80200074 80200074        0     1                 .L0 
+80200074 80200074        0     1                 .L0 
+8020007c 8020007c        0     1                 .L0 
+80200080 80200080        0     1                 .L0 
+80200084 80200084        0     1                 .L0 
+80200094 80200094        0     1                 .L0 
+80200098 80200098        0     1                 .L0 
+8020009c 8020009c        0     1                 .L0 
+802000a4 802000a4        0     1                 .L0 
+802000a8 802000a8        0     1                 .L0 
+802000ac 802000ac        0     1                 .L0 
+802000cc 802000cc        0     1                 .L0 
+802000d0 802000d0        0     1                 .L0 
+802000d4 802000d4        0     1                 .L0 
+802000d8 802000d8        0     1                 .L0 
+802000e0 802000e0        0     1                 .L0 
+802000e8 802000e8        0     1                 .L0 
+802000e8 802000e8        0     1                 .L0 
+802000f0 802000f0        0     1                 .L0 
+802000f8 802000f8        0     1                 .L0 
+80200104 80200104        0     1                 .L0 
+80200104 80200104        0     4 .bss
+80200104 80200104        0     1         __bss = .
+80200104 80200104        0     1         __bss_end = .
+80200104 80200104        0     1 . = ALIGN(4)
+80200104 80200104    20000     1 . += 128 * 1024
+80220104 80220104        0     1 __stack_top = .
+       0        0       99     1 .comment
+       0        0       99     1         <internal>:(.comment)
+       0        0       1c     1 .riscv.attributes
+       0        0       1c     1         <internal>:(.riscv.attributes)
+       0        0      370     4 .symtab
+       0        0      370     4         <internal>:(.symtab)
+       0        0       4b     1 .shstrtab
+       0        0       4b     1         <internal>:(.shstrtab)
+       0        0      16d     1 .strtab
+       0        0      16d     1         <internal>:(.strtab)

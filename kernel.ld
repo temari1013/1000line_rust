@@ -9,8 +9,9 @@ SECTIONS {
     }
 
     .rodata : ALIGN(4) {
-        *(.rodata .rodata.*);
-    }
+    KEEP(*(.rodata.probe));
+    *(.rodata .rodata.*);
+}
 
     .data : ALIGN(4) {
         *(.data .data.*);
