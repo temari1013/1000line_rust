@@ -27,6 +27,8 @@ pub fn sbi_call(
     fid: i32,
     eid: i32,
 ) -> Sbiret {
+    let error: i32;
+    let value: i32;
     unsafe {
         asm! {
             "ecall",
