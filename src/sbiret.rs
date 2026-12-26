@@ -1,0 +1,6 @@
+
+#[repr(C)]
+pub struct Sbiret {
+    pub error: u32,
+    pub value: u32
+}

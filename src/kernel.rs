@@ -1,6 +1,7 @@
 #![no_main]
 #![no_std]
 
+use line1000_rust::sbiret::Sbiret;
 use core::arch::asm;
 use core::arch::naked_asm;
 use core::panic::PanicInfo;
@@ -11,14 +12,43 @@ use core::ptr;
 static PROBE: [u8; 4] = *b"test";
 
 unsafe extern "C" {
-    static  mut  __bss: u8;
-    static  mut  __bss_end: u8;
+    static mut __bss: u8;
+    static mut __bss_end: u8;
     static __stack_top: u32;
 }
 
+pub fn sbi_call(
+    mut arg0: i32,
+    mut arg1: i32,
+    arg2: i32,
+    arg3: i32,
+    arg4: i32,
+    arg5: i32,
+    fid: i32,
+    eid: i32,
+) -> Sbiret {
+    unsafe {
+        asm! {
+            "ecall",
+        inout("a0") arg0 => error,
+        inout("a1") arg1 => value,
+        in("a2") arg2,
+        in("a3") arg3,
+        in("a4") arg4,
+        in("a5") arg5,
+        in("a6") fid,
+        in("a7") eid,
+        }
+    }
+    return Sbiret { error, value };
+}
 
-pub fn memset(mem: *mut u8 , val: u8, size: usize){
-    for i in  0.. size {
+pub fn putchar(ch: u8)  {
+    sbi_call(ch as i32, 0, 0, 0, 0, 0, 0, 1 /* Console Putchar */);
+}
+
+pub fn memset(mem: *mut u8, val: u8, size: usize) {
+    for i in 0..size {
         unsafe {
             *mem.add(i) = val;
         }
@@ -28,24 +58,23 @@ pub fn memset(mem: *mut u8 , val: u8, size: usize){
 #[unsafe(no_mangle)]
 fn kernel_main() {
     let bss_start = &raw mut __bss;
-    let bss_end = &raw mut __bss_end ; 
-    // SAFETY: 
+    let bss_end = &raw mut __bss_end;
+    // SAFETY:
     // the linker defines a writable BSS region
     unsafe {
-          memset(bss_start, 0, bss_end as usize - bss_start as usize);
+        memset(bss_start, 0, bss_end as usize - bss_start as usize);
     }
-    core::hint::black_box(b"test");
-    loop{}
+    putchar(b'A');
+    loop {}
 }
-
 
 #[unsafe(link_section = ".text.boot")]
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn boot(){
-    asm!( 
-        "mv sp, {stack_top}" , 
-        "j {kernel_main}" , 
-        stack_top =  in(reg) &__stack_top , 
+pub unsafe extern "C" fn boot() {
+    asm!(
+        "mv sp, {stack_top}" ,
+        "j {kernel_main}" ,
+        stack_top =  in(reg) &__stack_top ,
         kernel_main = sym kernel_main,
     );
 }
@@ -58,36 +87,3 @@ fn panic(info: &PanicInfo) -> ! {
         }
     }
 }
-
-
-/*
-typedef unsigned char uint8_t;
-typedef unsigned int uint32_t;
-typedef uint32_t size_t;
-
-extern char __bss[], __bss_end[], __stack_top[];
-
-void *memset(void *buf, char c, size_t n) {
-    uint8_t *p = (uint8_t *) buf;
-    while (n--)
-        *p++ = c;
-    return buf;
-}
-
-void kernel_main(void) {
-    memset(__bss, 0, (size_t) __bss_end - (size_t) __bss);
-
-    for (;;);
-}
-
-__attribute__((section(".text.boot")))
-__attribute__((naked))
-void boot(void) {
-    __asm__ __volatile__(
-        "mv sp, %[stack_top]\n"
-        "j kernel_main\n"
-        :
-        : [stack_top] "r" (__stack_top)
-    );
-}
-*/
