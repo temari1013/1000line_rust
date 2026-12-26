@@ -66,7 +66,9 @@ fn kernel_main() {
     unsafe {
         memset(bss_start, 0, bss_end as usize - bss_start as usize);
     }
-    putchar(b'A');
+    for character in "\n\nHello WORD!\n".bytes() {
+        putchar(character);
+    }
     loop {}
 }
 
